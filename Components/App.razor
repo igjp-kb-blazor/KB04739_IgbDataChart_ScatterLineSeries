@@ -1,0 +1,29 @@
+@page "/"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KB4739-SampleApp1</title>
+    <BasePath />
+    <ResourcePreloader />
+    <ImportMap />
+    <link rel="stylesheet" href="@Assets["css/blazor-ui.css"]" />
+    <link rel="stylesheet" href="@Assets["_content/IgniteUI.Blazor/themes/light/bootstrap.css"]" />
+    <link rel="stylesheet" href="@Assets["_content/IgniteUI.Blazor/themes/grid/light/bootstrap.css"]" />
+    <link rel="stylesheet" href="@Assets["KB4739-SampleApp1.styles.css"]" />
+    <HeadOutlet @rendermode="@InteractiveServer" />
+</head>
+<body class="ig-typography ig-scrollbar">
+    <Home @rendermode="@InteractiveServer" />
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">🗙</a>
+    </div>
+
+    <script src="_content/IgniteUI.Blazor/app.bundle.js"></script>
+    <script src="_framework/blazor.web.js"></script>
+</body>
+</html>

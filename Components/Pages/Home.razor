@@ -1,0 +1,39 @@
+@using System.Collections.ObjectModel
+@using KB4739_SampleApp1.Models
+
+@* DataChartを配置する *@
+<IgbDataChart Height="500px" Width="500px">
+    <IgbNumericXAxis Name="xAxis" MinimumValue="0" MaximumValue="100" />
+    <IgbNumericYAxis Name="yAxis" MinimumValue="0" MaximumValue="100" />
+    <IgbScatterLineSeries Name="series1"
+                          XAxisName="xAxis"
+                          YAxisName="yAxis"
+                          DataSource="this.ScatterLineData"
+                          XMemberPath="X"
+                          YMemberPath="Y" />
+</IgbDataChart>
+
+@code {
+
+    // DataChartのDataSourceとして指定するオブジェクト
+    public ObservableCollection<DataPoint> ScatterLineData { get; set; } = [];
+
+    protected override void OnInitialized()
+    {
+        // DataChartで表示するデータを生成する。
+        var rnd = new Random();
+        var value = 50.0;
+        this.ScatterLineData.Add(new DataPoint { X = 0.0, Y = value });
+        for (var i = 1; i < 100; i++)
+        {
+            var change = rnd.NextDouble();
+            var sign = rnd.Next(2) == 0 ? -1 : 1;
+            value = value + (change * sign);
+            this.ScatterLineData.Add(new DataPoint
+            {
+                X = i,
+                Y = value
+            });
+        }
+    }
+}
