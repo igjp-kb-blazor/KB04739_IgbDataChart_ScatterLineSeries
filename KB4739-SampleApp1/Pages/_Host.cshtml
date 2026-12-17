@@ -1,0 +1,19 @@
+﻿@page "/"
+@namespace KB4739_SampleApp1.Pages
+@model KB4739_SampleApp1.Pages._HostModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+}
+<html>
+<head>
+</head>
+<body>
+    <app>
+        @(await Html.RenderComponentAsync<App>(RenderMode.ServerPrerendered))
+    </app>
+
+    <script src="_content/IgniteUI.Blazor/app.bundle.js"></script>
+    <script src="_framework/blazor.server.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+﻿@using Microsoft.AspNetCore.Components.Routing
+@using KB4739_SampleApp1.Shared
+    
+<Router AppAssembly="@typeof(Program).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(Layout)" />
+    </Found>
+    <NotFound>Cannot find anything on this page</NotFound>
+</Router>
